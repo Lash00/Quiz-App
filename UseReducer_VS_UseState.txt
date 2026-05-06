@@ -1,0 +1,34 @@
+how they work and when use each of them ?
+********************************************************
+useState ==> single pace of state that are independent of each other 
+update state ==> be by effects of event handler ==> and its might be spreed in multible component or even child-component if we using lefted state 
+
+**directly update the state by call setState ==>imperative state update 
+
+**easy to understand and use because we  dont need to make any reducer function 
+
+
+
+
+******************
+
+useReducer ==> ideal for related multiple pieces of state and complex state  
+
+update state ==> we centralized all state updated logic in one place (reducer function ) and its decoupled from the component 
+and when ever we need to update the state we just dispatch an action to the reducer --> which know how to preform state update for defferint actions
+
+(  map state transetions with action with will define names  ) ==>declarative state updates 
+
+
+**************************************************
+when to use each of them ?
+
+one peice of state ==> yes ==>use state 
+    No===> do state frequently update together ==> yes ==> are u are willing to implement more complex code ==> yes ==> use reducer    
+                                                                                                    No ==> use state
+
+    No ==> need three or more peices of related state  including objects ==> yes ==> are u are willing to implement more complex code ==> yes ==> use reducer    
+                                                                                                    No ==> use state 
+    No ==> too many event handelers make component large and confusing ==> yes  ==> are u are willing to implement more complex code ==> yes ==> use reducer    
+                                                                                                    No ==> use state 
+    No ==> use state 

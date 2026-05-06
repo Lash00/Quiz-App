@@ -1,0 +1,13 @@
+1- npm i json-server 
+install the package 
+
+2-to be able to call that package to run the json-server u need to add an npm script to thre file package.json
+
+the scripts is besically the comands that we right in the termenal 
+
+so we will use the key word server to wath the file and give the file path  and thin give it the port (default is 3000)
+scripts:{
+    "server":"json-server --watch data/questions.json -p 8000"
+}
+
+then to test it make an npm run server 

@@ -1,0 +1,134 @@
+1- its an more advanced and complix way of managing state insted of the useState hook 
+2-works with reduser function 
+
+reduser function :
+puer function witch alwyas take the previes state and the actipon as an argumnt 
+then return the next state 
+
+const [counter,dispatch]=useReducer(reducer , 0)
+-- and this dont take the only init state 
+it take also the reducer function (built it out the component )
+function reducer(state,action){
+    console.log(state,action);
+}
+
+but when this function will called ?**
+
+this were the ( dispatch ) come to play 
+dispatch(1) ==> will be the action in the reducer 
+
+************************************************2
+we use reducer when we have some complix state to managing so not one single vlue 
+
+*** state will be an object 
+
+
+and then when u use the reducer function u will do like this 
+function reducer(state, action) {
+  console.log(state, action);
+  switch (action.type) {
+    case "dec":
+      return { ...state, count: state.count - state.step };
+    case "inc":
+      return { ...state, count: state.count + state.step };
+    case "userinput":
+      return { ...state, count: action.payload };
+    case "setStep":
+      return { ...state, step: action.payload };
+    case "reset":
+      return { ...state, count: 0, step: 0 };
+    default:
+      throw Error("unKnown action");
+  }
+
+}
+
+-- use the switch here is regular and update the object .
+
+** but its still work as the useState then what the defferint ?
+
+lets see the defferint in the reset >>>>>>
+--عشان تعمل ريسيت كنت بتستدعي كل السيتير فنكشن و تخليها علي الديفولت 
+هنا بقي الامر مختلف 
+
+-- all u need is dispatch({type:"reset"}) and then u dont need any payload value 
+u can reset it in the reducer function 
+
+
+
+const initState = { count: 0, step: 1 }; ******************************
+function reducer(state, action) {
+  console.log(state, action);
+  switch (action.type) {
+    case "dec":
+      return { ...state, count: state.count - state.step };
+    case "inc":
+      return { ...state, count: state.count + state.step };
+    case "userinput":
+      return { ...state, count: action.payload };
+    case "setStep":
+      return { ...state, step: action.payload };
+    case "reset":
+      return { initState }; ************************************************
+    default:
+      throw Error("unKnown action");
+  }
+
+}
+
+
+
+***اليوز ريديوسير بيعمل سينتراليز لكل الاكشن بتاعت الاستيت عندك
+كل الحالات الي ممكن تعمل ابديت للاستيت موجوده في مكان واحد 
+
+
+--وده بيخليك تفهم الابليكيشن كله بطريقه اسهل من غير متروح لكومبونينت المختلفه 
+****************************************************************************************
+
+notes :
+1- stateManagement with useState in certain situation (  not enough )
+   -- when component have alot state variable and state updates spread actoss many events handelers all over the component
+   --when multiple state update need to happen at the same time reaction  to the same event 
+   -- when update some piece of state  depending on another one or more other pieces of state 
+
+
+
+2- state with useReducer :
+    -- is an alternative way of seting stete ideal for complix state and related pieces of state 
+    -- we call useReducer withe the reducer function and its initState ==> and it return and state and dispatch function 
+    --we stored the related pieces of state in a state object that is returned from the useReducer hook 
+
+    --useReducer need an reducer function to work ==> function containing all logic to update state 
+    and moving all state updating logic from event handeller into this one center place 
+        == allow us to completly decouples(بيسمح انك تفصل اللوجيك عن الكمبونيت) state logic from the component itself  
+        وده بيخلي الكمبونينت كلين اكتر و قابل للقرائه اكتر 
+
+    -- when we manage state with this useReducer ==> reducer function will updating the state object 
+        like the setState but with superpowers 
+
+so the reduser:
+    --puer function that takes the current state and the action then return the next state ==>(no side effects)
+
+*****note **** ==> that state is immutable in react ==> this means that reducer is not allowed to mutate the state action
+and in fact no side effect are allowed in the reducer at all 
+
+--- so the reducer must be a puer function that always return a new state based in on the current state and the recived action 
+
+    -- action: simply are object that describes how the state should be updated 
+        --its containing an action type and payload (input data )
+
+how do we actually trigger the state update ?
+    --by using the dispatch function ==> its function were we can use to triggered the state updates 
+        --we use it to send the action from the event handeller were we call this dispatch to the reducer 
+            -- then the reducer well use this action to compute the next state object ==>called  NEXT state in the context of  reducer
+              -- then the updated STATE will make an rerender of the component instance 
+
+
+why it called reducer ?
+  == because it follow the same idea of the reducer function (array.reduce) =>its accumulate(تجميع ) "reduce" action over the time
+
+  ITS accumulate all action into one single state 
+************************************************************ 
+note :
+  --dispatch give the reduser access to the current state and coordinating this whole thing (بينسق العمليه دي كلها سوي )
+  dispatch(action , payload)  ==>(current state ) reducer ==> next state ==> rerender 
